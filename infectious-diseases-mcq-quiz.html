@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infectious Diseases MCQ Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #1f2937;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e, #2563eb);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    header p {
+      margin-top: 0.5rem;
+      opacity: 0.95;
+    }
+
+    main {
+      max-width: 950px;
+      margin: 2rem auto;
+      padding: 0 1rem 3rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    button.secondary {
+      background: #0f766e;
+    }
+
+    button.secondary:hover {
+      background: #115e59;
+    }
+
+    button.danger {
+      background: #dc2626;
+    }
+
+    button.danger:hover {
+      background: #b91c1c;
+    }
+
+    .question-number {
+      color: #0f766e;
+      font-weight: bold;
+      margin-bottom: 0.35rem;
+    }
+
+    .question-text {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    .option {
+      display: block;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      cursor: pointer;
+      background: #ffffff;
+    }
+
+    .option:hover {
+      background: #f0f9ff;
+      border-color: #2563eb;
+    }
+
+    .option input {
+      margin-right: 0.5rem;
+    }
+
+    .correct {
+      background: #dcfce7 !important;
+      border-color: #16a34a !important;
+    }
+
+    .incorrect {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+    }
+
+    .explanation {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      background: #f8fafc;
+      border-left: 5px solid #2563eb;
+      display: none;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #075985;
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .score-box {
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    .progress {
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 12px;
+      margin-top: 1rem;
+    }
+
+    .progress-bar {
+      height: 12px;
+      width: 0%;
+      background: linear-gradient(90deg, #0f766e, #2563eb);
+      transition: width 0.3s;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    select {
+      padding: 0.65rem;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Infectious Diseases MCQ Quiz</h1>
+  <p>FUO, Brucellosis, Typhoid, COVID-19, Influenza, HIV, and Tuberculosis</p>
+</header>
+
+<main>
+  <section class="card">
+    <div class="controls">
+      <div>
+        <label for="category"><strong>Choose topic:</strong></label>
+        <select id="category">
+          <option value="all">All topics</option>
+          <option value="FUO">FUO</option>
+          <option value="Brucellosis">Brucellosis</option>
+          <option value="Typhoid">Typhoid Fever</option>
+          <option value="COVID-19">COVID-19</option>
+          <option value="Influenza">Influenza</option>
+          <option value="HIV">HIV/AIDS</option>
+          <option value="TB">Tuberculosis</option>
+        </select>
+      </div>
+
+      <div>
+        <button onclick="startQuiz()" class="secondary">Start / Restart Quiz</button>
+        <button onclick="shuffleQuiz()">Shuffle Questions</button>
+        <button onclick="resetAll()" class="danger">Reset</button>
+      </div>
+    </div>
+
+    <div class="progress">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+
+    <p id="quizInfo"></p>
+  </section>
+
+  <section id="resultCard" class="card hidden">
+    <h2>Result</h2>
+    <p id="resultText" class="score-box"></p>
+  </section>
+
+  <section id="quiz"></section>
+
+  <footer>
+    Study quiz generated from your lecture content. Review explanations after each answer.
+  </footer>
+</main>
+
+<script>
+const questions = [
+  {
+    category: "FUO",
+    q: "Which definition best describes fever?",
+    options: [
+      "A decrease below the thermoregulatory set-point",
+      "An increase in internal body temperature above normal levels",
+      "An increase above the thermoregulatory set-point due to failed heat loss only",
+      "A subjective feeling of warmth without measurable temperature change"
+    ],
+    answer: 1,
+    explanation: "Fever is an increase in internal body temperature above normal levels."
+  },
+  {
+    category: "FUO",
+    q: "Hyperthermia is best defined as:",
+    options: [
+      "A decrease below the thermoregulatory set-point",
+      "A fever caused only by infection",
+      "An increase above the thermoregulatory set-point due to excessive heat production and/or insufficient thermoregulation",
+      "A fever pattern that occurs only in malaria"
+    ],
+    answer: 2,
+    explanation: "Hyperthermia is increased temperature above the thermoregulatory set-point due to excessive heat production and/or insufficient thermoregulation."
+  },
+  {
+    category: "FUO",
+    q: "The classic definition of fever of unknown origin includes temperature greater than:",
+    options: [
+      "37.2°C",
+      "37.8°C",
+      "38.0°C",
+      "38.3°C"
+    ],
+    answer: 3,
+    explanation: "Classic FUO includes temperature greater than 38.3°C on several occasions."
+  },
+  {
+    category: "FUO",
+    q: "Classic FUO requires duration of illness greater than:",
+    options: [
+      "3 days",
+      "1 week",
+      "2 weeks",
+      "3 weeks"
+    ],
+    answer: 3,
+    explanation: "Classic FUO is fever lasting more than 3 weeks with no diagnosis after appropriate evaluation."
+  },
+  {
+    category: "FUO",
+    q: "Which of the following is one of the main categories of FUO causes?",
+    options: [
+      "Infections",
+      "Trauma only",
+      "Dehydration only",
+      "Vitamin deficiency only"
+    ],
+    answer: 0,
+    explanation: "Major FUO categories include infections, malignancy, connective tissue/autoimmune disease, and miscellaneous causes."
+  },
+  {
+    category: "FUO",
+    q: "Which FUO type occurs in a hospitalized patient with no fever on admission?",
+    options: [
+      "Classic FUO",
+      "Nosocomial FUO",
+      "HIV-associated FUO",
+      "Immune-deficient FUO"
+    ],
+    answer: 1,
+    explanation: "Nosocomial FUO occurs after hospitalization for more than 24 hours in a patient who had no fever on admission."
+  },
+  {
+    category: "FUO",
+    q: "Immune-deficient FUO is associated with an absolute neutrophil count of:",
+    options: [
+      "Less than or equal to 500",
+      "Less than or equal to 1500",
+      "More than 4000",
+      "More than 10,000"
+    ],
+    answer: 0,
+    explanation: "Immune-deficient FUO is classically associated with ANC less than or equal to 500."
+  },
+  {
+    category: "FUO",
+    q: "Which physical exam finding may suggest infective endocarditis in a febrile patient?",
+    options: [
+      "Splinter hemorrhages",
+      "Normal conjunctiva",
+      "Dry skin only",
+      "Absent bowel sounds only"
+    ],
+    answer: 0,
+    explanation: "Splinter hemorrhages can be a clue to infective endocarditis."
+  },
+  {
+    category: "FUO",
+    q: "Which investigation is considered routine in the initial workup of fever?",
+    options: [
+      "CBC",
+      "Bone marrow biopsy in all patients",
+      "PET scan in all patients",
+      "Liver biopsy in all patients"
+    ],
+    answer: 0,
+    explanation: "Routine initial investigations include CBC, LFTs, RFTs, inflammatory markers, RBS, and urinalysis."
+  },
+  {
+    category: "FUO",
+    q: "Which fever pattern is classically associated with brucellosis?",
+    options: [
+      "Undulant fever",
+      "Pel-Ebstein fever only",
+      "Nocturnal hypothermia",
+      "Continuous hypothermia"
+    ],
+    answer: 0,
+    explanation: "Brucellosis is also called undulant fever because of intermittent or irregular fever."
+  },
+
+  {
+    category: "Brucellosis",
+    q: "Brucellosis is caused by:",
+    options: [
+      "Gram-positive cocci",
+      "Gram-negative facultative intracellular coccobacilli",
+      "Acid-fast bacilli",
+      "DNA viruses"
+    ],
+    answer: 1,
+    explanation: "Brucella species are gram-negative facultative intracellular bacteria, often described as coccobacilli or short rods."
+  },
+  {
+    category: "Brucellosis",
+    q: "Which is another name for brucellosis?",
+    options: [
+      "Malta fever",
+      "Scarlet fever",
+      "Q fever only",
+      "Yellow fever"
+    ],
+    answer: 0,
+    explanation: "Brucellosis is also known as Malta fever, Mediterranean fever, Bang's disease, rock fever, and undulant fever."
+  },
+  {
+    category: "Brucellosis",
+    q: "The main reservoir of Brucella melitensis is:",
+    options: [
+      "Pigs",
+      "Dogs",
+      "Goats, sheep, and camels",
+      "Marine mammals only"
+    ],
+    answer: 2,
+    explanation: "B. melitensis is associated with goats, sheep, and camels."
+  },
+  {
+    category: "Brucellosis",
+    q: "Brucella abortus is most associated with:",
+    options: [
+      "Cows, buffalo, camels, and yaks",
+      "Dogs only",
+      "Pigs only",
+      "Humans only"
+    ],
+    answer: 0,
+    explanation: "B. abortus is associated with cattle and related animals such as buffalo, camels, and yaks."
+  },
+  {
+    category: "Brucellosis",
+    q: "Which route is a common mode of brucellosis transmission?",
+    options: [
+      "Ingestion of unpasteurized dairy products",
+      "Mosquito bite",
+      "Fecal-oral spread from humans only",
+      "Airborne spread in the community as the main route"
+    ],
+    answer: 0,
+    explanation: "Brucellosis is commonly transmitted by ingestion of raw milk and unpasteurized dairy products."
+  },
+  {
+    category: "Brucellosis",
+    q: "Which group is at increased risk of brucellosis?",
+    options: [
+      "Veterinarians and slaughterhouse workers",
+      "Office workers with no animal exposure",
+      "Only children under 2 years",
+      "Only patients with asthma"
+    ],
+    answer: 0,
+    explanation: "Risk groups include veterinarians, farmers, slaughterhouse workers, hunters, travelers, lab workers, and consumers of unpasteurized dairy."
+  },
+  {
+    category: "Brucellosis",
+    q: "The incubation period of brucellosis is usually:",
+    options: [
+      "1 to 3 hours",
+      "5 days to 3 months",
+      "Exactly 24 hours",
+      "More than 10 years"
+    ],
+    answer: 1,
+    explanation: "The incubation period is variable, from about 5 days to 3 months."
+  },
+  {
+    category: "Brucellosis",
+    q: "Which symptom is common in acute brucellosis?",
+    options: [
+      "Fever with malaise, headache, myalgia, and night sweats",
+      "Painless jaundice only",
+      "Acute watery diarrhea in all cases",
+      "Hematemesis as the classic presentation"
+    ],
+    answer: 0,
+    explanation: "Acute brucellosis presents with nonspecific flu-like symptoms such as fever, malaise, anorexia, headache, myalgia, back pain, and night sweats."
+  },
+  {
+    category: "Brucellosis",
+    q: "Which complication is one of the most serious causes of death in brucellosis?",
+    options: [
+      "Endocarditis",
+      "Otitis externa",
+      "Appendicitis",
+      "Simple cystitis"
+    ],
+    answer: 0,
+    explanation: "Endocarditis is one of the most serious complications of brucellosis and is often the cause of death in fatal cases."
+  },
+  {
+    category: "Brucellosis",
+    q: "The most specific diagnostic test for brucellosis is:",
+    options: [
+      "Blood culture",
+      "Chest X-ray",
+      "Urine dipstick",
+      "ESR alone"
+    ],
+    answer: 0,
+    explanation: "Isolation of the organism, especially blood culture, is the most specific diagnostic test."
+  },
+  {
+    category: "Brucellosis",
+    q: "A standard tube agglutination titer suggestive of brucellosis is commonly:",
+    options: [
+      ">1:20",
+      ">1:40",
+      ">1:160",
+      ">1:10,000"
+    ],
+    answer: 2,
+    explanation: "Serum agglutination titers greater than 1:160 are commonly considered positive in the right clinical context."
+  },
+  {
+    category: "Brucellosis",
+    q: "The WHO-recommended convenient treatment regimen for brucellosis is:",
+    options: [
+      "Doxycycline plus rifampin for 6 weeks",
+      "Amoxicillin for 3 days",
+      "Ceftriaxone single dose",
+      "Oseltamivir for 5 days"
+    ],
+    answer: 0,
+    explanation: "A common WHO-recommended regimen is doxycycline plus rifampin for 6 weeks."
+  },
+  {
+    category: "Brucellosis",
+    q: "Which brucellosis treatment regimen is believed to be more effective in preventing relapse?",
+    options: [
+      "Doxycycline for 6 weeks plus streptomycin for 2-3 weeks",
+      "Rifampin for 2 days only",
+      "Azithromycin single dose",
+      "No treatment"
+    ],
+    answer: 0,
+    explanation: "Doxycycline for 6 weeks plus streptomycin for 2-3 weeks is believed to reduce relapse risk."
+  },
+  {
+    category: "Brucellosis",
+    q: "Which preventive measure helps reduce brucellosis transmission?",
+    options: [
+      "Drinking only pasteurized milk",
+      "Avoiding all vegetables",
+      "Taking yearly influenza vaccine only",
+      "Using mosquito nets only"
+    ],
+    answer: 0,
+    explanation: "Avoiding raw milk and unpasteurized dairy products is an important preventive measure."
+  },
+
+  {
+    category: "Typhoid",
+    q: "Typhoid fever is caused by:",
+    options: [
+      "Salmonella enterica serotype Typhi",
+      "Brucella melitensis",
+      "Mycobacterium tuberculosis",
+      "Influenza A virus"
+    ],
+    answer: 0,
+    explanation: "Typhoid fever is caused by Salmonella enterica serotype Typhi."
+  },
+  {
+    category: "Typhoid",
+    q: "Salmonella is:",
+    options: [
+      "Gram-positive cocci",
+      "Rod-shaped gram-negative facultative anaerobe",
+      "Acid-fast bacillus",
+      "Enveloped RNA virus"
+    ],
+    answer: 1,
+    explanation: "Salmonella is a rod-shaped gram-negative facultative anaerobe in the Enterobacteriaceae family."
+  },
+  {
+    category: "Typhoid",
+    q: "Typhoid fever is transmitted mainly by:",
+    options: [
+      "Contaminated food or water",
+      "Tick bite",
+      "Dog bite",
+      "Sexual contact only"
+    ],
+    answer: 0,
+    explanation: "Typhoid fever spreads through contaminated food or water and close contact with infected or chronic carriers."
+  },
+  {
+    category: "Typhoid",
+    q: "The incubation period of typhoid fever is approximately:",
+    options: [
+      "5 to 21 days",
+      "1 to 2 hours",
+      "6 months",
+      "10 years"
+    ],
+    answer: 0,
+    explanation: "The incubation period is approximately 5 to 21 days after ingestion."
+  },
+  {
+    category: "Typhoid",
+    q: "In the first week of typhoid fever, which feature may be observed?",
+    options: [
+      "Stepwise rising fever",
+      "Immediate intestinal perforation in all patients",
+      "Universal jaundice",
+      "No fever"
+    ],
+    answer: 0,
+    explanation: "The first week often includes a rising stepwise fever; relative bradycardia may also occur."
+  },
+  {
+    category: "Typhoid",
+    q: "Relative bradycardia means:",
+    options: [
+      "Pulse rate lower than expected for the degree of fever",
+      "Pulse rate always above 180/min",
+      "No pulse",
+      "Low blood pressure only"
+    ],
+    answer: 0,
+    explanation: "Relative bradycardia is pulse-temperature dissociation, where the pulse is lower than expected for the fever."
+  },
+  {
+    category: "Typhoid",
+    q: "Rose spots in typhoid fever are usually seen during:",
+    options: [
+      "The second week",
+      "The first hour",
+      "After 5 years",
+      "Only after vaccination"
+    ],
+    answer: 0,
+    explanation: "Rose spots may appear during the second week, typically on the trunk and abdomen."
+  },
+  {
+    category: "Typhoid",
+    q: "A serious third-week complication of untreated typhoid is:",
+    options: [
+      "Ileal perforation",
+      "Otitis externa",
+      "Simple rhinitis",
+      "Migraine only"
+    ],
+    answer: 0,
+    explanation: "Intestinal bleeding and ileal perforation can occur in the third week due to Peyer's patch involvement."
+  },
+  {
+    category: "Typhoid",
+    q: "Chronic Salmonella carriage is defined as excretion of organism in stool or urine for:",
+    options: [
+      ">12 months after acute infection",
+      "More than 24 hours",
+      "Exactly 7 days",
+      "Less than 1 week"
+    ],
+    answer: 0,
+    explanation: "Chronic carriage is defined as excretion for more than 12 months after acute infection."
+  },
+  {
+    category: "Typhoid",
+    q: "Chronic Salmonella carriage is more common in patients with:",
+    options: [
+      "Cholelithiasis or biliary tract abnormalities",
+      "Astigmatism",
+      "Migraine",
+      "Seasonal allergy"
+    ],
+    answer: 0,
+    explanation: "Carriage is more common in women and in patients with gallstones or biliary tract abnormalities."
+  },
+  {
+    category: "Typhoid",
+    q: "The most sensitive routinely available diagnostic culture for typhoid is:",
+    options: [
+      "Bone marrow culture",
+      "Throat swab",
+      "Skin scraping",
+      "Hair culture"
+    ],
+    answer: 0,
+    explanation: "Bone marrow culture is the most sensitive routinely available diagnostic tool."
+  },
+  {
+    category: "Typhoid",
+    q: "The Widal test has limited clinical utility in endemic areas because:",
+    options: [
+      "Positive results may reflect previous infection",
+      "It detects only influenza",
+      "It is always negative in typhoid",
+      "It requires brain biopsy"
+    ],
+    answer: 0,
+    explanation: "In endemic areas, Widal positivity may reflect prior exposure or infection."
+  },
+  {
+    category: "Typhoid",
+    q: "Which antibiotic is listed as useful for typhoid treatment?",
+    options: [
+      "Ceftriaxone",
+      "Acyclovir",
+      "Amphotericin only",
+      "Vancomycin only"
+    ],
+    answer: 0,
+    explanation: "Treatment options include ceftriaxone, cefotaxime, cefixime, azithromycin, and fluoroquinolones depending on resistance."
+  },
+  {
+    category: "Typhoid",
+    q: "Dexamethasone may be used in typhoid fever when there is:",
+    options: [
+      "Severe systemic illness such as delirium, coma, or shock",
+      "Mild sore throat only",
+      "Asymptomatic carriage only",
+      "Simple constipation only"
+    ],
+    answer: 0,
+    explanation: "Dexamethasone is considered in severe systemic illness such as delirium, obtundation, stupor, coma, or shock."
+  },
+  {
+    category: "Typhoid",
+    q: "Which is a globally available typhoid vaccine type?",
+    options: [
+      "Vi polysaccharide vaccine",
+      "BCG vaccine",
+      "MMR vaccine",
+      "Rabies vaccine"
+    ],
+    answer: 0,
+    explanation: "Typhoid vaccines include parenteral Vi polysaccharide, parenteral Vi conjugate, and live oral Ty21a vaccines."
+  },
+
+  {
+    category: "COVID-19",
+    q: "The virus that causes COVID-19 is named:",
+    options: [
+      "SARS-CoV-2",
+      "SARS-CoV-1 only",
+      "MERS-CoV-3",
+      "Influenza A H1N1"
+    ],
+    answer: 0,
+    explanation: "The disease is COVID-19, and the virus is SARS-CoV-2."
+  },
+  {
+    category: "COVID-19",
+    q: "Laboratory confirmation of COVID-19 infection requires:",
+    options: [
+      "Positive rRT-PCR result",
+      "Positive Widal test",
+      "Positive Brucella agglutination only",
+      "Positive PPD"
+    ],
+    answer: 0,
+    explanation: "Laboratory confirmation requires a positive rRT-PCR result."
+  },
+  {
+    category: "COVID-19",
+    q: "For upper respiratory COVID-19 diagnosis, which swabs should be taken together according to the lecture?",
+    options: [
+      "Nasopharyngeal and oropharyngeal swabs",
+      "Rectal and urine swabs",
+      "Skin and hair swabs",
+      "Ear and eye swabs only"
+    ],
+    answer: 0,
+    explanation: "Nasopharyngeal and oropharyngeal swabs should be taken together."
+  },
+  {
+    category: "COVID-19",
+    q: "Which is a lower respiratory tract specimen for COVID-19 testing?",
+    options: [
+      "Bronchoalveolar lavage",
+      "Hair sample",
+      "Nail clipping",
+      "Stool only"
+    ],
+    answer: 0,
+    explanation: "Lower respiratory tract samples include sputum, tracheal aspirate, endotracheal secretions, and BAL."
+  },
+  {
+    category: "COVID-19",
+    q: "A mild to moderate confirmed COVID-19 case is characterized by:",
+    options: [
+      "Symptoms without oxygen requirement and no evidence of pneumonia",
+      "ARDS requiring mechanical ventilation",
+      "Septic shock only",
+      "Respiratory rate always above 60"
+    ],
+    answer: 0,
+    explanation: "Mild to moderate disease includes symptoms without oxygen requirement or evidence of pneumonia."
+  },
+  {
+    category: "COVID-19",
+    q: "Severe COVID-19 includes pneumonia plus which feature in adults?",
+    options: [
+      "Respiratory rate >30/min",
+      "Heart rate below 30/min only",
+      "Normal oxygen saturation always",
+      "No dyspnea"
+    ],
+    answer: 0,
+    explanation: "Severe disease includes signs of pneumonia plus features such as RR >30/min, SpO2 <90% on room air, or severe respiratory distress."
+  },
+  {
+    category: "COVID-19",
+    q: "Critical COVID-19 includes:",
+    options: [
+      "ARDS, respiratory failure requiring ventilation, sepsis, or septic shock",
+      "Mild cough only",
+      "Asymptomatic infection only",
+      "Isolated anosmia only"
+    ],
+    answer: 0,
+    explanation: "Critical disease includes ARDS, respiratory failure requiring ventilation, sepsis, or septic shock."
+  },
+  {
+    category: "COVID-19",
+    q: "Which is a risk factor for severe COVID-19 listed in the lecture?",
+    options: [
+      "Age ≥65 years",
+      "Age 15 years only",
+      "Blue eyes",
+      "Blood group only"
+    ],
+    answer: 0,
+    explanation: "Risk factors include age ≥65, obesity, ESRF, sickle cell anemia, immunocompromise, cardiovascular disease, hypertension, diabetes, and COPD."
+  },
+  {
+    category: "COVID-19",
+    q: "Which marker is one criterion for high risk of cytokine storm?",
+    options: [
+      "Ferritin >600 ug/L",
+      "Hemoglobin >18 only",
+      "Sodium >135 only",
+      "Platelets >150 only"
+    ],
+    answer: 0,
+    explanation: "High-risk criteria include ferritin >600 ug/L, LDH >250, or CRP >75 mg/L."
+  },
+  {
+    category: "COVID-19",
+    q: "For non-hospitalized high-risk mild to moderate COVID-19, which oral antiviral may be considered?",
+    options: [
+      "Ritonavir-boosted nirmatrelvir",
+      "Rifampin only",
+      "Doxycycline only",
+      "Oseltamivir only"
+    ],
+    answer: 0,
+    explanation: "Ritonavir-boosted nirmatrelvir, also known as Paxlovid, may be considered for high-risk non-hospitalized patients."
+  },
+  {
+    category: "COVID-19",
+    q: "Remdesivir is described as:",
+    options: [
+      "An IV antiviral for severe and critical COVID-19",
+      "A vaccine only",
+      "An oral antimalarial",
+      "A TB drug"
+    ],
+    answer: 0,
+    explanation: "Remdesivir is an IV antiviral used in severe and critical cases, started as early as possible."
+  },
+  {
+    category: "COVID-19",
+    q: "Systemic corticosteroids in COVID-19 are used for:",
+    options: [
+      "Patients requiring supplemental oxygen",
+      "All asymptomatic contacts",
+      "Everyone with mild disease only",
+      "Post-exposure prophylaxis only"
+    ],
+    answer: 0,
+    explanation: "Systemic corticosteroids are used for patients requiring supplemental oxygen, including non-invasive and invasive ventilation."
+  },
+  {
+    category: "COVID-19",
+    q: "Tocilizumab may be considered in COVID-19 when there is:",
+    options: [
+      "Rapid respiratory decompensation due to COVID-19 with dexamethasone",
+      "Mild rhinitis only",
+      "Uncomplicated anosmia only",
+      "Normal oxygenation and no symptoms"
+    ],
+    answer: 0,
+    explanation: "Tocilizumab can be considered with dexamethasone in rapid respiratory decompensation due to COVID-19."
+  },
+
+  {
+    category: "Influenza",
+    q: "Seasonal influenza is:",
+    options: [
+      "An acute respiratory infection caused by influenza viruses",
+      "A chronic fungal infection",
+      "A protozoal intestinal disease",
+      "A bacterial zoonosis only"
+    ],
+    answer: 0,
+    explanation: "Seasonal influenza is an acute respiratory infection caused by influenza viruses."
+  },
+  {
+    category: "Influenza",
+    q: "Influenza A viruses are classified into subtypes based on:",
+    options: [
+      "Hemagglutinin and neuraminidase",
+      "CD4 and CD8",
+      "O and H antigens only",
+      "PPD and IGRA"
+    ],
+    answer: 0,
+    explanation: "Influenza A subtypes are based on surface hemagglutinin and neuraminidase proteins."
+  },
+  {
+    category: "Influenza",
+    q: "Currently circulating human influenza A subtypes include:",
+    options: [
+      "A(H1N1) and A(H3N2)",
+      "A(H5N9) and A(H8N1) only",
+      "B/Yamagata only",
+      "SARS-CoV-2"
+    ],
+    answer: 0,
+    explanation: "Current human influenza A subtypes include A(H1N1)pdm09 and A(H3N2)."
+  },
+  {
+    category: "Influenza",
+    q: "Only which influenza type is known to have caused pandemics?",
+    options: [
+      "Influenza A",
+      "Influenza B",
+      "Influenza C",
+      "Influenza D"
+    ],
+    answer: 0,
+    explanation: "Only influenza type A viruses are known to have caused pandemics."
+  },
+  {
+    category: "Influenza",
+    q: "Influenza B viruses are divided into:",
+    options: [
+      "Yamagata and Victoria lineages",
+      "H1 and H3 subtypes",
+      "Typhi and Paratyphi",
+      "MDR and XDR"
+    ],
+    answer: 0,
+    explanation: "Influenza B viruses belong to B/Yamagata or B/Victoria lineages."
+  },
+  {
+    category: "Influenza",
+    q: "Seasonal influenza spreads mainly by:",
+    options: [
+      "Infectious droplets and contaminated hands",
+      "Tick bites only",
+      "Raw milk only",
+      "Soil spores only"
+    ],
+    answer: 0,
+    explanation: "Influenza spreads through infectious droplets and hands contaminated with influenza viruses."
+  },
+  {
+    category: "Influenza",
+    q: "The incubation period of influenza is usually:",
+    options: [
+      "1-3 days",
+      "5-21 days",
+      "3 months",
+      "10 years"
+    ],
+    answer: 0,
+    explanation: "Influenza incubation is usually 1 to 3 days."
+  },
+  {
+    category: "Influenza",
+    q: "Which symptom can persist for several weeks after influenza?",
+    options: [
+      "Dry cough",
+      "Hematemesis",
+      "Hematuria",
+      "Severe jaundice"
+    ],
+    answer: 0,
+    explanation: "Influenza may cause a dry cough that can persist for several weeks."
+  },
+  {
+    category: "Influenza",
+    q: "Secondary bacterial infection after influenza is commonly caused by:",
+    options: [
+      "Streptococcus pneumoniae and Haemophilus influenzae",
+      "Brucella melitensis only",
+      "Mycobacterium leprae only",
+      "Candida auris only"
+    ],
+    answer: 0,
+    explanation: "Secondary bacterial pneumonia after influenza is commonly caused by Streptococcus pneumoniae and H. influenzae."
+  },
+  {
+    category: "Influenza",
+    q: "Secondary pneumonia caused by which organism is rarer but more serious after influenza?",
+    options: [
+      "Staphylococcus aureus",
+      "Enterobius vermicularis",
+      "Giardia lamblia",
+      "Plasmodium vivax"
+    ],
+    answer: 0,
+    explanation: "Staphylococcus aureus pneumonia after influenza is rarer but more serious and carries significant mortality."
+  },
+  {
+    category: "Influenza",
+    q: "For outpatient influenza testing, specimens should preferably be collected within:",
+    options: [
+      "4 days of symptom onset",
+      "30 days of symptom onset",
+      "6 months of symptom onset",
+      "Only after complete recovery"
+    ],
+    answer: 0,
+    explanation: "Upper respiratory tract specimens should be collected as soon as possible, preferably within 4 days of symptom onset."
+  },
+  {
+    category: "Influenza",
+    q: "Which upper respiratory specimen is preferred for influenza detection?",
+    options: [
+      "Nasopharyngeal specimen",
+      "Hair sample",
+      "Urine sample",
+      "Skin biopsy"
+    ],
+    answer: 0,
+    explanation: "Nasopharyngeal specimens are preferred because they increase detection of influenza viruses."
+  },
+  {
+    category: "Influenza",
+    q: "In hospitalized mechanically ventilated patients with suspected influenza, which specimen may be collected?",
+    options: [
+      "Endotracheal aspirate or bronchoalveolar lavage",
+      "Only saliva",
+      "Only stool",
+      "Only blood culture"
+    ],
+    answer: 0,
+    explanation: "Lower respiratory tract specimens such as endotracheal aspirate or BAL should be collected in ventilated patients."
+  },
+  {
+    category: "Influenza",
+    q: "Which patients with suspected or confirmed influenza should receive antiviral treatment as soon as possible?",
+    options: [
+      "Hospitalized patients with influenza",
+      "Only healthy adults with mild symptoms for one hour",
+      "Only vaccinated patients",
+      "Only patients with no risk factors"
+    ],
+    answer: 0,
+    explanation: "Hospitalized patients, severe/progressive illness, high-risk patients, children under 2, adults ≥65, pregnant women, and postpartum patients should be treated."
+  },
+  {
+    category: "Influenza",
+    q: "Which antiviral is commonly used for influenza treatment?",
+    options: [
+      "Oseltamivir",
+      "Rifampin",
+      "Isoniazid",
+      "Doxycycline"
+    ],
+    answer: 0,
+    explanation: "Oseltamivir, zanamivir, and peramivir are FDA-approved antivirals used for influenza."
+  },
+  {
+    category: "Influenza",
+    q: "Influenza vaccine protection lasts approximately:",
+    options: [
+      "About one year",
+      "Lifetime",
+      "One week only",
+      "Ten years exactly"
+    ],
+    answer: 0,
+    explanation: "Influenza vaccine protection lasts about one year, and vaccines are updated annually."
+  },
+  {
+    category: "Influenza",
+    q: "Why is influenza vaccination needed yearly?",
+    options: [
+      "Because of antigenic drift and shift",
+      "Because the vaccine causes TB",
+      "Because influenza is bacterial",
+      "Because immunity never develops"
+    ],
+    answer: 0,
+    explanation: "Influenza viruses change antigenically, so new vaccines are prepared yearly."
+  },
+  {
+    category: "Influenza",
+    q: "Routine influenza vaccination is recommended for:",
+    options: [
+      "Individuals over 65 years of age",
+      "Only people with blue eyes",
+      "Only people who never leave home",
+      "Only patients with typhoid"
+    ],
+    answer: 0,
+    explanation: "Vaccination is recommended for older adults, chronic diseases, diabetes, immunosuppression, and health service personnel."
+  },
+  {
+    category: "Influenza",
+    q: "Human infections with avian influenza are primarily acquired through:",
+    options: [
+      "Direct contact with infected animals or contaminated environments",
+      "Drinking pasteurized milk",
+      "Sexual transmission as the main route",
+      "Mosquito bites"
+    ],
+    answer: 0,
+    explanation: "Avian and zoonotic influenza infections are mainly acquired through direct or indirect contact with infected animals or contaminated environments."
+  },
+
+  {
+    category: "HIV",
+    q: "HIV primarily infects which immune cells?",
+    options: [
+      "CD4+ T helper lymphocytes",
+      "Red blood cells",
+      "Platelets",
+      "Neutrophils only"
+    ],
+    answer: 0,
+    explanation: "HIV infects CD4+ T helper lymphocytes, leading to progressive immune system destruction."
+  },
+  {
+    category: "HIV",
+    q: "AIDS is defined by CD4 count less than:",
+    options: [
+      "200 cells/mm3",
+      "500 cells/mm3",
+      "1000 cells/mm3",
+      "1500 cells/mm3"
+    ],
+    answer: 0,
+    explanation: "AIDS is the advanced stage of HIV infection, classically defined by CD4 <200 cells/mm3 or AIDS-defining illnesses."
+  },
+  {
+    category: "HIV",
+    q: "HIV belongs to which viral family group?",
+    options: [
+      "Retrovirus family",
+      "Herpesvirus family",
+      "Orthomyxovirus family",
+      "Coronavirus family"
+    ],
+    answer: 0,
+    explanation: "HIV is a Lentivirus, a subgroup of the retrovirus family."
+  },
+  {
+    category: "HIV",
+    q: "Seroconversion refers to:",
+    options: [
+      "Development of detectable antibodies to HIV antigens",
+      "Development of TB cavitation",
+      "Loss of all lymphocytes immediately",
+      "Bacterial culture conversion"
+    ],
+    answer: 0,
+    explanation: "Seroconversion is the development of detectable antibodies to HIV antigens."
+  },
+  {
+    category: "HIV",
+    q: "The most important risk factor increasing sexual HIV transmission is:",
+    options: [
+      "High viral load",
+      "Low body temperature",
+      "Normal CD4 count only",
+      "Past influenza vaccination"
+    ],
+    answer: 0,
+    explanation: "High viral load is the most important factor increasing likelihood of HIV transmission."
+  },
+  {
+    category: "HIV",
+    q: "Which body fluid is high risk for HIV transmission?",
+    options: [
+      "Semen",
+      "Sweat",
+      "Tears",
+      "Saliva in usual contact"
+    ],
+    answer: 0,
+    explanation: "High-risk fluids include semen, vaginal secretions, and blood. Saliva, tears, and sweat are low risk."
+  },
+  {
+    category: "HIV",
+    q: "Vertical HIV transmission can occur:",
+    options: [
+      "In utero, at birth, or through breastfeeding",
+      "Only through mosquito bites",
+      "Only after age 10 years",
+      "Only through contaminated water"
+    ],
+    answer: 0,
+    explanation: "Mother-to-child HIV transmission can occur during pregnancy, delivery, or breastfeeding."
+  },
+  {
+    category: "HIV",
+    q: "ART can reduce vertical HIV transmission to:",
+    options: [
+      "Less than 2%",
+      "Exactly 50%",
+      "Always 100%",
+      "More than 90%"
+    ],
+    answer: 0,
+    explanation: "With appropriate ART and management, vertical transmission can be reduced to less than 2%."
+  },
+  {
+    category: "HIV",
+    q: "Which is characteristic of acute HIV infection?",
+    options: [
+      "Flu-like illness with fever, fatigue, rash, sore throat, and lymphadenopathy",
+      "Permanent asymptomatic state in all patients",
+      "Immediate Kaposi sarcoma in all patients",
+      "Hemoptysis as the only symptom"
+    ],
+    answer: 0,
+    explanation: "Acute HIV often presents within the first weeks as a nonspecific flu-like illness."
+  },
+  {
+    category: "HIV",
+    q: "Mucocutaneous ulcers in acute HIV are typically:",
+    options: [
+      "Shallow, sharply demarcated, with white base and erythema",
+      "Always black and painless",
+      "Only on the scalp",
+      "Deep bone ulcers"
+    ],
+    answer: 0,
+    explanation: "Acute HIV may cause shallow, sharply demarcated mucocutaneous ulcers with a white base and surrounding erythema."
+  },
+  {
+    category: "HIV",
+    q: "Persistent generalized lymphadenopathy in chronic HIV involves:",
+    options: [
+      "At least 2 noncontiguous sites for more than 3 to 6 months",
+      "Only one lymph node for one day",
+      "Only abdominal nodes visible on CT",
+      "No lymph nodes"
+    ],
+    answer: 0,
+    explanation: "Chronic HIV may cause persistent generalized lymphadenopathy at two or more noncontiguous sites for more than 3 to 6 months."
+  },
+  {
+    category: "HIV",
+    q: "Which finding should make you think of chronic HIV infection?",
+    options: [
+      "Oral hairy leukoplakia",
+      "Simple acne only",
+      "Ingrown toenail",
+      "Tension headache only"
+    ],
+    answer: 0,
+    explanation: "Oral hairy leukoplakia, oral candidiasis, recurrent vulvovaginal candidiasis, and disseminated HSV can occur in chronic HIV."
+  },
+  {
+    category: "HIV",
+    q: "Which is an AIDS-defining condition?",
+    options: [
+      "Pneumocystis jirovecii pneumonia",
+      "Simple influenza only",
+      "Mild seasonal allergy",
+      "Uncomplicated tension headache"
+    ],
+    answer: 0,
+    explanation: "Pneumocystis jirovecii pneumonia is an AIDS-defining illness."
+  },
+  {
+    category: "HIV",
+    q: "Which malignancy is associated with AIDS and HHV-8?",
+    options: [
+      "Kaposi sarcoma",
+      "Basal cell carcinoma only",
+      "Colon polyp",
+      "Benign lipoma"
+    ],
+    answer: 0,
+    explanation: "Kaposi sarcoma is associated with HHV-8 and is an AIDS-defining malignancy."
+  },
+  {
+    category: "HIV",
+    q: "At CD4 <200 cells/mm3, which opportunistic infection becomes important?",
+    options: [
+      "Pneumocystis jirovecii pneumonia",
+      "Common cold only",
+      "Uncomplicated cellulitis only",
+      "Otitis externa only"
+    ],
+    answer: 0,
+    explanation: "PJP/PCP is classically associated with CD4 counts below 200 cells/mm3."
+  },
+  {
+    category: "HIV",
+    q: "At CD4 <50 cells/mm3, which infection becomes important?",
+    options: [
+      "Disseminated Mycobacterium avium complex",
+      "Group A strep pharyngitis only",
+      "Simple influenza only",
+      "Acute appendicitis"
+    ],
+    answer: 0,
+    explanation: "Disseminated MAC, CMV retinitis, histoplasmosis, PML, and HIV dementia are associated with very low CD4 counts, especially <50."
+  },
+  {
+    category: "HIV",
+    q: "The most commonly used HIV screening test is:",
+    options: [
+      "4th generation HIV test detecting antibodies and p24 antigen",
+      "Widal test",
+      "PPD",
+      "Brucella agglutination only"
+    ],
+    answer: 0,
+    explanation: "The 4th generation HIV test detects HIV IgM/IgG antibodies and p24 antigen."
+  },
+  {
+    category: "HIV",
+    q: "A negative 4th generation HIV test 4 weeks after exposure is reassuring but should be repeated at:",
+    options: [
+      "12 weeks post-exposure",
+      "24 hours post-exposure",
+      "10 years post-exposure",
+      "Never"
+    ],
+    answer: 0,
+    explanation: "A negative result at 4 weeks is reassuring, but repeat testing at 12 weeks definitively excludes infection."
+  },
+  {
+    category: "HIV",
+    q: "Which additional screening should be performed in a newly diagnosed HIV patient?",
+    options: [
+      "STI screen including syphilis, gonorrhea, and chlamydia",
+      "Only visual acuity test",
+      "Only ECG",
+      "Only spirometry"
+    ],
+    answer: 0,
+    explanation: "New HIV evaluation includes STI screening, hepatitis serologies, TB testing, reactivation serologies, resistance testing, and CD4/CD8 counts."
+  },
+  {
+    category: "HIV",
+    q: "When should ART be started in HIV infection?",
+    options: [
+      "As soon as possible regardless of CD4 count",
+      "Only when CD4 reaches zero",
+      "Only after 10 years",
+      "Never in asymptomatic patients"
+    ],
+    answer: 0,
+    explanation: "ART should be started as soon as possible regardless of CD4 count."
+  },
+  {
+    category: "HIV",
+    q: "Which drug class includes tenofovir, abacavir, lamivudine, and emtricitabine?",
+    options: [
+      "NRTIs",
+      "Protease inhibitors",
+      "CCR5 antagonists only",
+      "Fusion inhibitors only"
+    ],
+    answer: 0,
+    explanation: "Tenofovir, abacavir, 3TC, and FTC are nucleoside/nucleotide reverse transcriptase inhibitors."
+  },
+  {
+    category: "HIV",
+    q: "Which drug class includes dolutegravir and raltegravir?",
+    options: [
+      "Integrase strand transfer inhibitors",
+      "Macrolides",
+      "Aminoglycosides",
+      "Beta-lactams"
+    ],
+    answer: 0,
+    explanation: "Dolutegravir and raltegravir are INSTIs."
+  },
+  {
+    category: "HIV",
+    q: "Tenofovir is associated with which side effect?",
+    options: [
+      "Renal and bone toxicity",
+      "Permanent hearing loss in all patients",
+      "Red urine only",
+      "Hemolysis in all patients"
+    ],
+    answer: 0,
+    explanation: "Tenofovir, an NRTI, may cause renal and bone toxicity."
+  },
+  {
+    category: "HIV",
+    q: "The goal of HIV treatment is:",
+    options: [
+      "Undetectable viral load",
+      "Persistent high viral load",
+      "Stop all vaccines forever",
+      "Keep CD4 below 50"
+    ],
+    answer: 0,
+    explanation: "The goal is undetectable viral load. U=U means undetectable equals untransmissible."
+  },
+
+  {
+    category: "TB",
+    q: "Mycobacterium tuberculosis is:",
+    options: [
+      "A thin, aerobic, slow-growing bacillus",
+      "A gram-positive diplococcus",
+      "An RNA virus",
+      "A helminth"
+    ],
+    answer: 0,
+    explanation: "M. tuberculosis is a thin, aerobic, slow-growing bacillus."
+  },
+  {
+    category: "TB",
+    q: "Mycobacterium tuberculosis is stained by:",
+    options: [
+      "Ziehl-Neelsen stain",
+      "Gram stain only",
+      "India ink only",
+      "Wright stain only"
+    ],
+    answer: 0,
+    explanation: "M. tuberculosis is acid-fast and is stained by Ziehl-Neelsen stain."
+  },
+  {
+    category: "TB",
+    q: "The culture medium used for TB is:",
+    options: [
+      "Lowenstein-Jensen medium",
+      "Chocolate agar only",
+      "MacConkey agar only",
+      "Sabouraud agar only"
+    ],
+    answer: 0,
+    explanation: "TB is cultured on Lowenstein-Jensen medium, often requiring 3 to 6 weeks."
+  },
+  {
+    category: "TB",
+    q: "TB is transmitted mainly by:",
+    options: [
+      "Airborne respiratory microdroplets",
+      "Contaminated raw milk as the main route",
+      "Mosquito bites",
+      "Sexual contact only"
+    ],
+    answer: 0,
+    explanation: "Pulmonary and laryngeal TB spread by airborne respiratory droplets/microdroplets."
+  },
+  {
+    category: "TB",
+    q: "Which TB patient requires airborne precautions?",
+    options: [
+      "Open pulmonary, cavitary, or laryngeal TB",
+      "Isolated lymph node TB only",
+      "Isolated GI TB only with no pulmonary disease",
+      "Latent TB only"
+    ],
+    answer: 0,
+    explanation: "Open pulmonary TB, cavitary TB, and laryngeal TB require airborne isolation."
+  },
+  {
+    category: "TB",
+    q: "Isolated extrapulmonary TB generally requires:",
+    options: [
+      "Standard precautions only",
+      "Airborne isolation forever",
+      "Droplet isolation forever",
+      "No precautions at all"
+    ],
+    answer: 0,
+    explanation: "Isolated extrapulmonary TB usually does not require airborne isolation; standard precautions are used."
+  },
+  {
+    category: "TB",
+    q: "MDR-TB is resistant to:",
+    options: [
+      "Isoniazid and rifampicin",
+      "Only pyrazinamide",
+      "Only ethambutol",
+      "Only streptomycin"
+    ],
+    answer: 0,
+    explanation: "MDR-TB is defined by resistance to at least isoniazid and rifampicin."
+  },
+  {
+    category: "TB",
+    q: "XDR-TB includes resistance to isoniazid, rifampicin, fluoroquinolones, and:",
+    options: [
+      "Injectable aminoglycosides",
+      "Penicillin only",
+      "Macrolides only",
+      "Antifungals only"
+    ],
+    answer: 0,
+    explanation: "The lecture defines XDR-TB as resistance to INH, rifampicin, fluoroquinolones, and IV aminoglycosides."
+  },
+  {
+    category: "TB",
+    q: "After inhalation, immediate clearance of TB organism occurs in approximately:",
+    options: [
+      "80-90%",
+      "1%",
+      "100%",
+      "0%"
+    ],
+    answer: 0,
+    explanation: "Immediate clearance occurs in about 80-90% of exposed individuals."
+  },
+  {
+    category: "TB",
+    q: "Primary active TB occurs in approximately:",
+    options: [
+      "10-15%",
+      "90%",
+      "100%",
+      "0.1%"
+    ],
+    answer: 0,
+    explanation: "Primary disease with immediate active TB occurs in about 10-15%."
+  },
+  {
+    category: "TB",
+    q: "Reactivation disease after latent TB occurs in approximately:",
+    options: [
+      "5-10%",
+      "90%",
+      "100%",
+      "70%"
+    ],
+    answer: 0,
+    explanation: "Reactivation active disease occurs in about 5-10% after a period of latent infection."
+  },
+  {
+    category: "TB",
+    q: "The most common form of extrapulmonary TB listed is:",
+    options: [
+      "TB lymphadenitis",
+      "TB otitis externa",
+      "TB conjunctivitis",
+      "TB tonsillitis only"
+    ],
+    answer: 0,
+    explanation: "TB lymphadenitis is listed as the commonest extrapulmonary TB."
+  },
+  {
+    category: "TB",
+    q: "Spinal TB is called:",
+    options: [
+      "Pott disease",
+      "Graves disease",
+      "Addison disease",
+      "Wilson disease"
+    ],
+    answer: 0,
+    explanation: "TB osteomyelitis of the spine is called Pott disease."
+  },
+  {
+    category: "TB",
+    q: "Which is a clinical feature of pulmonary TB?",
+    options: [
+      "Productive cough and hemoptysis",
+      "Acute watery diarrhea only",
+      "Painless jaundice only",
+      "Skin itching only"
+    ],
+    answer: 0,
+    explanation: "Pulmonary TB may present with fever, malaise, weight loss, productive cough, hemoptysis, and pleuritic chest pain."
+  },
+  {
+    category: "TB",
+    q: "Which tests are used for TB screening rather than definitive diagnosis of active disease?",
+    options: [
+      "PPD and IGRA",
+      "AFB culture and PCR",
+      "Blood culture only",
+      "Bone marrow biopsy only"
+    ],
+    answer: 0,
+    explanation: "PPD and IGRA are screening tests. AFB smear, culture, and PCR help diagnose active disease."
+  },
+  {
+    category: "TB",
+    q: "The gold standard diagnostic test for TB is:",
+    options: [
+      "Culture",
+      "ESR",
+      "CRP",
+      "Chest auscultation"
+    ],
+    answer: 0,
+    explanation: "Culture remains the gold standard for TB diagnosis."
+  },
+  {
+    category: "TB",
+    q: "PPD should be read after:",
+    options: [
+      "48-72 hours",
+      "5 minutes",
+      "2 weeks",
+      "6 months"
+    ],
+    answer: 0,
+    explanation: "The tuberculin skin test is read 48 to 72 hours after intradermal injection."
+  },
+  {
+    category: "TB",
+    q: "PPD reaction is which type of hypersensitivity?",
+    options: [
+      "Type IV delayed hypersensitivity",
+      "Type I immediate hypersensitivity",
+      "Type II cytotoxic hypersensitivity",
+      "Type III immune complex hypersensitivity"
+    ],
+    answer: 0,
+    explanation: "PPD causes a delayed type IV hypersensitivity reaction."
+  },
+  {
+    category: "TB",
+    q: "Which condition can cause a false-negative TST?",
+    options: [
+      "Severe immunocompromise",
+      "Previous BCG only always causing negative",
+      "Healthy immune system only",
+      "Normal nutrition"
+    ],
+    answer: 0,
+    explanation: "False negatives may occur with recent TB, overwhelming/miliary TB, recent viral infections, severe immunocompromise, and young age."
+  },
+  {
+    category: "TB",
+    q: "IGRA is preferred over TST in patients who:",
+    options: [
+      "Received BCG vaccine",
+      "Have never seen a doctor",
+      "Have influenza only",
+      "Have brucellosis only"
+    ],
+    answer: 0,
+    explanation: "IGRA is useful in patients with prior BCG vaccination and those unlikely to return for TST reading."
+  },
+  {
+    category: "TB",
+    q: "Reactivation pulmonary TB classically affects:",
+    options: [
+      "Apical lung/posterior segments",
+      "Only lower anterior lobes",
+      "Only pleura",
+      "Only heart valves"
+    ],
+    answer: 0,
+    explanation: "Reactivation TB often involves the apical lung and posterior segments."
+  },
+  {
+    category: "TB",
+    q: "Miliary TB on chest imaging may show:",
+    options: [
+      "Diffuse multiple small nodular opacities",
+      "Single large kidney stone",
+      "Air under diaphragm only",
+      "Normal mandatory imaging"
+    ],
+    answer: 0,
+    explanation: "Miliary TB can show a snowstorm appearance with diffuse small nodular opacities."
+  },
+  {
+    category: "TB",
+    q: "Standard treatment of active pulmonary TB usually includes:",
+    options: [
+      "Four drugs for 2 months, then two drugs for 4 months",
+      "One drug for 3 days",
+      "No antibiotics",
+      "Only antivirals"
+    ],
+    answer: 0,
+    explanation: "Active pulmonary TB is commonly treated with four drugs for 2 months followed by two drugs for 4 months."
+  },
+  {
+    category: "TB",
+    q: "Anti-TB treatment should be stopped for liver injury when:",
+    options: [
+      "Symptomatic with ALT 3 times ULN or asymptomatic with ALT 5 times ULN",
+      "ALT is normal",
+      "Patient has mild cough only",
+      "After one dose in everyone"
+    ],
+    answer: 0,
+    explanation: "Stop treatment if symptomatic liver injury with ALT 3x ULN or asymptomatic ALT 5x ULN."
+  },
+  {
+    category: "TB",
+    q: "Isoniazid neuropathy risk is increased in:",
+    options: [
+      "Diabetes mellitus",
+      "Perfect health only",
+      "Normal renal function only",
+      "No risk groups"
+    ],
+    answer: 0,
+    explanation: "Risk factors for INH neuropathy include alcoholism, DM, CKD, HIV, and malnutrition."
+  },
+  {
+    category: "TB",
+    q: "Latent TB infection is characterized by:",
+    options: [
+      "Positive TST or IGRA with no clinical or radiologic evidence of active TB",
+      "Positive sputum culture always",
+      "Cavitary disease always",
+      "Hemoptysis always"
+    ],
+    answer: 0,
+    explanation: "LTBI is asymptomatic with positive TST/IGRA and no clinical or radiological evidence of active disease."
+  },
+  {
+    category: "TB",
+    q: "One regimen for latent TB is:",
+    options: [
+      "Isoniazid daily for 9 months",
+      "Oseltamivir for 5 days",
+      "Ceftriaxone single dose",
+      "Doxycycline plus rifampin for 6 weeks only"
+    ],
+    answer: 0,
+    explanation: "LTBI regimens include INH for 9 months, INH plus rifapentine for 3 months, or rifampin for 4 months."
+  },
+  {
+    category: "TB",
+    q: "Pregnancy itself in TB is considered:",
+    options: [
+      "Not an immunosuppressed state",
+      "Always severe immunosuppression",
+      "A contraindication to all TB treatment",
+      "A reason to avoid all diagnosis"
+    ],
+    answer: 0,
+    explanation: "Pregnancy itself is not considered an immunosuppressed state in TB."
+  },
+  {
+    category: "TB",
+    q: "Miliary TB is caused by:",
+    options: [
+      "Hematogenous spread of Mycobacterium tuberculosis",
+      "Mosquito transmission",
+      "Food poisoning",
+      "Influenza superinfection only"
+    ],
+    answer: 0,
+    explanation: "Miliary TB results from hematogenous spread with multi-organ involvement."
+  },
+  {
+    category: "TB",
+    q: "Which is a risk factor for miliary TB?",
+    options: [
+      "HIV infection",
+      "Blue eyes",
+      "Past influenza vaccine",
+      "Normal immunity only"
+    ],
+    answer: 0,
+    explanation: "Risk factors include alcohol abuse, malignancy, HIV, corticosteroids, TNF-alpha blockers, connective tissue disease, renal failure, diabetes, and pregnancy."
+  },
+  {
+    category: "TB",
+    q: "TB meningitis imaging may show:",
+    options: [
+      "Hydrocephalus, tuberculoma, infarcts, or basal meningeal enhancement",
+      "Only gallstones",
+      "Only lung cavitation with no brain findings",
+      "Normal imaging in all cases"
+    ],
+    answer: 0,
+    explanation: "CT/MRI in TB meningitis may show hydrocephalus, tuberculoma, infarcts, or basal meningeal enhancement."
+  },
+  {
+    category: "TB",
+    q: "In TB-HIV coinfection with CD4 <50, antiretroviral therapy is usually started:",
+    options: [
+      "After 2 weeks on anti-TB treatment",
+      "Before any TB treatment always",
+      "After 5 years",
+      "Never"
+    ],
+    answer: 0,
+    explanation: "For CD4 <50, ART is typically started after 2 weeks of anti-TB therapy, except TB meningitis."
+  },
+  {
+    category: "TB",
+    q: "In TB meningitis with HIV, ART should generally be delayed until:",
+    options: [
+      "8 weeks on anti-TB treatment",
+      "2 days on anti-TB treatment",
+      "Immediately before TB treatment",
+      "Never"
+    ],
+    answer: 0,
+    explanation: "TB meningitis is an exception; ART is delayed until 8 weeks of anti-TB treatment regardless of CD4 count."
+  },
+  {
+    category: "TB",
+    q: "Anti-TNF therapy increases the risk of:",
+    options: [
+      "TB reactivation and dissemination",
+      "Influenza vaccination failure only",
+      "Typhoid carriage only",
+      "Brucella cure"
+    ],
+    answer: 0,
+    explanation: "Anti-TNF agents such as infliximab, etanercept, adalimumab, and certolizumab increase risk of TB reactivation and dissemination."
+  },
+  {
+    category: "TB",
+    q: "Before starting biologic anti-TNF therapy, patients should be tested with:",
+    options: [
+      "TST or IGRA and chest X-ray",
+      "Widal test only",
+      "COVID PCR only",
+      "Urine dipstick only"
+    ],
+    answer: 0,
+    explanation: "Patients should be screened for latent or active TB using TST or IGRA and chest X-ray."
+  },
+  {
+    category: "TB",
+    q: "A patient with active pulmonary TB is considered non-contagious when they have:",
+    options: [
+      "Anti-TB treatment for 2 weeks, clinical improvement, and 3 negative sputum samples",
+      "One dose of paracetamol only",
+      "No fever for one hour only",
+      "Positive smear still present"
+    ],
+    answer: 0,
+    explanation: "Non-contagious criteria include anti-TB therapy for 2 weeks, clinical improvement, and 3 negative sputum samples collected 8 hours apart with at least one early morning sample."
+  },
+  {
+    category: "TB",
+    q: "BCG vaccine is:",
+    options: [
+      "A live attenuated Mycobacterium bovis vaccine",
+      "An inactivated influenza vaccine",
+      "A typhoid conjugate vaccine",
+      "A COVID antiviral"
+    ],
+    answer: 0,
+    explanation: "BCG is a live attenuated vaccine derived from Mycobacterium bovis."
+  }
+];
